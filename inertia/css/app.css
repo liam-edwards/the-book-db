@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@source "../pages";
+@source "../components";
+
+@theme {
+  --font-sans: 'Encode Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --color-noctis-50: oklch(0.939 0.048 286.5);
+  --color-noctis-100: oklch(0.892 0.091 286.5);
+  --color-noctis-200: oklch(0.816 0.135 286.5);
+  --color-noctis-300: oklch(0.678 0.197 286.5);
+  --color-noctis-400: oklch(0.583 0.237 286.5);
+  --color-noctis-500: oklch(0.527 0.252 286.5);
+  --color-noctis-600: oklch(0.494 0.264 286.5);
+  --color-noctis-700: oklch(0.483 0.265 286.5);
+  --color-noctis-800: oklch(0.444 0.244 286.5);
+  --color-noctis-900: oklch(0.37 0.217 282.5);
+  --color-noctis-950: oklch(0.14 0.071 295.92);
+  --color-martinique-50: oklch(0.966 0.005 298.01);
+  --color-martinique-100: oklch(0.931 0.011 292.07);
+  --color-martinique-200: oklch(0.856 0.022 294.59);
+  --color-martinique-300: oklch(0.787 0.033 293.66);
+  --color-martinique-400: oklch(0.711 0.045 292.64);
+  --color-martinique-500: oklch(0.643 0.057 293.2);
+  --color-martinique-600: oklch(0.567 0.068 293.52);
+  --color-martinique-700: oklch(0.497 0.076 293);
+  --color-martinique-800: oklch(0.42 0.066 292.51);
+  --color-martinique-900: oklch(0.35 0.055 291.9);
+  --color-martinique-950: oklch(0.313 0.05 293.15);
+}
+
+:root {
+  --fc-small-font-size: var(--text-xs);
+  --fc-today-bg-color: oklch(from var(--color-noctis-800) l c h / 40%);
+}
+
+@layer base {
+  input, select, datalist, textarea {
+    @apply bg-martinique-950 border border-martinique-500 rounded-md px-3 py-2 text-slate-300;
+    &::placeholder {
+      @apply text-slate-200 font-light;
+    }
+  }
+}
+
+@layer components {
+  .fc-toolbar-title, .fc-col-header-cell-cushion, .fc-daygrid-day-number {
+    @apply text-martinique-200;
+  }
+}
+
+.material-symbols-outlined {
+  font-size: unset;
+}
+
+::backdrop {
+  @apply bg-martinique-950/80;
+}
