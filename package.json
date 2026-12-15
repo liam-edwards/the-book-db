@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "start": "node bin/server.js",
     "releases": "node --import ts-node-maintained/register/esm bin/releases.ts",

@@ -36,8 +36,7 @@ const title = props.series ? 'Edit series' : 'New series'
         />
       </div>
       <label
-        ><input type="checkbox" name="watch" :checked="!!series?.watchFrom" /> Watch releases with
-        notification service</label
+        ><input type="checkbox" name="watch" :checked="!!series?.watchFrom" /> Watch releases</label
       >
       <label
         >Amazon Australia series link or ASIN {{ autoAdd ? '(required)' : '(optional)'
@@ -53,8 +52,11 @@ const title = props.series ? 'Edit series' : 'New series'
         numbered volumes</label
       >
       <p class="text-sm text-martinique-300">
-        Auto-add uses Amazon lookup and starts today when first enabled. Leave Watch unchecked for
-        silent imports. notification service notifications need credentials. Both use the scheduled release check.
+        Watch releases to discover books for review. Auto-add works independently and starts today
+        when first enabled. Both use the scheduled release check.
+        <span v-if="$page.props.notificationsEnabled"
+          >Watched series also send release notifications.</span
+        >
       </p>
       <button class="action primary">Save series</button>
     </form>

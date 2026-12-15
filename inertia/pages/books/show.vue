@@ -78,7 +78,10 @@ const uploadEpub = async (event: Event) => {
             @change="uploadEpub"
           />
           <form
-            v-if="book.remind || !book.releaseDate || book.releaseDate >= today()"
+            v-if="
+              $page.props.notificationsEnabled &&
+              (book.remind || !book.releaseDate || book.releaseDate >= today())
+            "
             method="POST"
             :action="'/books/' + book.id + '/reminder'"
           >

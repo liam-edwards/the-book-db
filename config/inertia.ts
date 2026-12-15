@@ -1,3 +1,4 @@
+import { notificationsEnabled } from '#services/notifications'
 import { defineConfig } from '@adonisjs/inertia'
 import type { InferSharedProps } from '@adonisjs/inertia/types'
 
@@ -11,8 +12,8 @@ const inertiaConfig = defineConfig({
    * Data that should be shared with all rendered pages
    */
   sharedData: {
-    // user: (ctx) => ctx.inertia.always(() => ctx.auth.user),
-    csrfToken: ctx => ctx.request.csrfToken,
+    notificationsEnabled: () => notificationsEnabled,
+    csrfToken: (ctx) => ctx.request.csrfToken,
   },
 
   /**
@@ -20,8 +21,8 @@ const inertiaConfig = defineConfig({
    */
   ssr: {
     enabled: false,
-    entrypoint: 'inertia/app/ssr.ts'
-  }
+    entrypoint: 'inertia/app/ssr.ts',
+  },
 })
 
 export default inertiaConfig

@@ -16,7 +16,7 @@ dir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 mkdir -p "$dir"
 cat > "$dir/the-book-db-releases.service" <<UNIT
 [Unit]
-Description=Check book releases and queue notification service notifications
+Description=Check book releases and queue notifications
 
 [Service]
 Type=oneshot

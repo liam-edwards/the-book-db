@@ -25,3 +25,16 @@ yarn-error.log
 
 # Platform specific
 .DS_Store
+
+# Private configuration and library files
+.env.*
+!.env.example
+*.pem
+*.key
+/public/epubs/
+/public/images/books/
+/public/images/cache/
+*.epub
+*.dump
+*.sql.gz
+@eaDir/

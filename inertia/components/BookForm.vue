@@ -227,8 +227,8 @@ async function preview(fresh = false) {
         />
       </div>
       <div class="grid gap-2">
-        <label
-          ><input type="checkbox" name="remind" :checked="book?.remind" /> Request notification service release
+        <label v-if="$page.props.notificationsEnabled"
+          ><input type="checkbox" name="remind" :checked="book?.remind" /> Request release
           reminder</label
         >
         <label

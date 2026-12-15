@@ -10,6 +10,7 @@ import Series from '#models/series'
 import db from '@adonisjs/lucid/services/db'
 import { DateTime } from 'luxon'
 import env from '#start/env'
+import { notificationsEnabled } from '#services/notifications'
 import { replaceCover } from '#services/book_covers'
 import { asinOf, amazonURL, lookup, previewFailure } from '#services/amazon'
 
@@ -51,6 +52,7 @@ export default class BooksController {
   }
 
   async reminder({ request, params, response }: HttpContext) {
+    if (!notificationsEnabled) return response.notFound()
     const book = await Book.findOrFail(params.id)
     book.remind = !!request.input('remind')
     await book.save()
@@ -185,7 +187,7 @@ export default class BooksController {
         pageCount: pages || null,
         releaseDate,
         imageUrl,
-        remind: !!request.input('remind'),
+        remind: notificationsEnabled ? !!request.input('remind') : (b.remind ?? false),
         refreshMetadata: !!request.input('refreshMetadata'),
       })
       await b.save()

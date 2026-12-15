@@ -5,6 +5,7 @@ import Book from '#models/book'
 import Series from '#models/series'
 import Link from '#models/link'
 import env from '#start/env'
+import { notificationsEnabled } from './notifications.js'
 import { canRefreshCover } from '../../shared/cover_refresh.js'
 import { checkCover, replaceCover } from './book_covers.js'
 import { asinOf, lookup, pageHTML, seriesItems } from './amazon.js'
@@ -34,11 +35,11 @@ type Listing = Awaited<ReturnType<typeof lookup>>
 
 async function send(title: string) {
   const key = env.get('RELEASE_WEBHOOK_TOKEN')
-  const origin = env.get('RELEASE_WEBHOOK_URL')
-  if (!key || !origin) throw Error('notification service credentials missing')
-  const url = new URL('/api/notify', origin)
+  const endpoint = env.get('RELEASE_WEBHOOK_URL')
+  if (!key || !endpoint) throw Error('Release webhook credentials missing')
+  const url = new URL(endpoint)
   if (url.protocol !== 'https:' && !['127.0.0.1', 'localhost'].includes(url.hostname))
-    throw Error('notification service requires HTTPS')
+    throw Error('Release webhook requires HTTPS')
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
@@ -47,7 +48,7 @@ async function send(title: string) {
     signal: AbortSignal.timeout(15000),
   })
   if (!res.ok || !(Number(((await res.json()) as { queued: number }).queued) > 0))
-    throw Error('notification service did not confirm queuing')
+    throw Error('Release webhook did not confirm queuing')
 }
 
 async function addVolume(s: Series, d: Listing) {
@@ -223,6 +224,22 @@ export async function check(
     }
   } else if (refresh) log('Amazon lookup disabled. Checking stored releases only.')
 
+  // Discovery and auto-add also work without an external notification service.
+  if (notify === send && !notificationsEnabled) {
+    if (env.get('RELEASE_WEBHOOK_URL') || env.get('RELEASE_WEBHOOK_TOKEN'))
+      failed('release webhook requires both URL and token')
+    log(
+      'Notifications disabled. ' +
+        (apply ? 'Check' : 'Preview') +
+        ' complete · ' +
+        today +
+        ' Sydney · ' +
+        failures +
+        ' failures'
+    )
+    return failures
+  }
+
   // Read fresh dates after metadata updates. A missed timer run catches up next time.
   const due = await Book.query()
     .select('id', 'title', 'release_date', 'remind')
@@ -267,7 +284,7 @@ export async function check(
         await trx.table('release_notices').insert({ key })
       })
     } catch {
-      failed('notification service delivery for ' + key)
+      failed('Release webhook delivery for ' + key)
     }
   }
   log(
