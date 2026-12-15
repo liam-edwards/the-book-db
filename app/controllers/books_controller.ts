@@ -59,7 +59,7 @@ export default class BooksController {
 
   async preview({ request, response }: HttpContext) {
     if (!env.get('AMAZON_LOOKUP'))
-      return response.badRequest({ error: 'Amazon lookup is disabled. See UPGRADE.md.' })
+      return response.badRequest({ error: 'Amazon lookup is disabled. Enabled AMAZON_LOOKUP in .env.' })
     const asin = asinOf(request.input('asin'))
     if (!asin)
       return response.badRequest({ error: 'Use an Amazon /dp/ URL or a ten-character ASIN.' })
