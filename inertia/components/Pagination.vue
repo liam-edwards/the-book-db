@@ -1,41 +1,41 @@
 <script setup lang="ts">
-const props = defineProps<{
-  page: number
-  totalPages: number
-}>()
-
-defineEmits<{
-  (e: 'page-changed', page: number): void
-}>()
-
-function render(p: number): boolean {
-  if (props.totalPages < 10) {
-    return true
-  }
-  return p <= 3 || p >= props.totalPages - 2
-}
-
-function renderEllipsis(p: number): boolean {
-  return p === 3
-}
+import { computed } from 'vue'
+const props = defineProps<{ page: number; totalPages: number }>()
+defineEmits<{ 'page-changed': [number] }>()
+const pages = computed(() =>
+  Array.from({ length: props.totalPages }, (_, i) => i + 1).filter(
+    (p) => p === 1 || p === props.totalPages || Math.abs(p - props.page) <= 2
+  )
+)
 </script>
-
 <template>
-  <div class="flex justify-center gap-x-[1px] bg-slate-300/30 rounded-xl w-max mx-auto my-4 divide-x-1 divide-solid border-noctis-950">
-    <button class="text-slate-300 p-4" :class="{ 'cursor-pointer': page > 1 }"
-            type="button" @click="$emit('page-changed', page - 1)"
-            :disabled="page === 1">&larr;</button>
-    <template v-for="p in totalPages" :key="p">
-      <button v-if="page === p || render(p)" class="text-slate-300 p-4" :class="{ 'font-bold': p === page, 'cursor-pointer': p !== page }"
-              type="button" @click="$emit('page-changed', p)">{{ p }}</button>
-      <span v-if="totalPages >= 10 && renderEllipsis(p)" class="text-slate-300 p-4 cursor-default">&hellip;</span>
+  <nav aria-label="Pagination" v-if="totalPages > 1" class="rows justify-center my-4">
+    <button
+      class="action"
+      aria-label="Previous page"
+      :disabled="page <= 1"
+      @click="$emit('page-changed', page - 1)"
+    >
+      ←
+    </button>
+    <span class="sm:hidden">{{ page }} / {{ totalPages }}</span>
+    <template v-for="(p, i) in pages" :key="p">
+      <span v-if="i && p > pages[i - 1] + 1" class="hidden sm:inline">…</span>
+      <button
+        class="action hidden sm:block"
+        :aria-current="page === p ? 'page' : undefined"
+        @click="$emit('page-changed', p)"
+      >
+        {{ p }}
+      </button>
     </template>
-    <button class="text-slate-300 p-4" :class="{ 'cursor-pointer': page < totalPages }"
-            type="button" @click="$emit('page-changed', page + 1)"
-            :disabled="page === totalPages">&rarr;</button>
-  </div>
+    <button
+      class="action"
+      aria-label="Next page"
+      :disabled="page >= totalPages"
+      @click="$emit('page-changed', page + 1)"
+    >
+      →
+    </button>
+  </nav>
 </template>
-
-<style scoped>
-
-</style>

@@ -4,7 +4,9 @@ import Tag from '#models/tag'
 export default class TagsController {
   async index({ inertia }: HttpContext) {
     const tags = await Tag.query()
-      .preload('books')
+      .preload('books', (q) => q.select('books.id', 'books.page_count'))
+      .preload('parentTags')
+      .preload('childTags')
     return inertia.render('tags/index', {
       tags,
     })
@@ -31,8 +33,14 @@ export default class TagsController {
     const tag = await Tag.create({
       name: request.input('name'),
     })
-    const parentInput = (request.input('parent', '') ?? '').trim().split(',').filter((v: string[]) => v.length)
-    const childInput = (request.input('children', '') ?? '').trim().split(',').filter((v: string[]) => v.length)
+    const parentInput = (request.input('parent', '') ?? '')
+      .trim()
+      .split(',')
+      .filter((v: string[]) => v.length)
+    const childInput = (request.input('children', '') ?? '')
+      .trim()
+      .split(',')
+      .filter((v: string[]) => v.length)
 
     if (parentInput) {
       await tag.related('parentTags').attach(parentInput.map(Number))
@@ -45,20 +53,26 @@ export default class TagsController {
 
   async edit({ inertia, params }: HttpContext) {
     const tags = await Tag.all()
-    const tag = tags.find(t => t.id === params.id)!
+    const tag = tags.find((t) => t.id === Number(params.id))!
     await tag.load('parentTags')
     await tag.load('childTags')
     return inertia.render('tags/edit', {
       tag,
-      tags: tags.filter(t => t.id !== params.id),
+      tags: tags.filter((t) => t.id !== Number(params.id)),
     })
   }
 
   async update({ params, request, response }: HttpContext) {
     const tag = await Tag.findOrFail(params.id)
     tag.name = request.input('name')
-    const parentInput = (request.input('parent', '') ?? '').trim().split(',').filter((v: string[]) => v.length)
-    const childInput = (request.input('children', '') ?? '').trim().split(',').filter((v: string[]) => v.length)
+    const parentInput = (request.input('parent', '') ?? '')
+      .trim()
+      .split(',')
+      .filter((v: string[]) => v.length)
+    const childInput = (request.input('children', '') ?? '')
+      .trim()
+      .split(',')
+      .filter((v: string[]) => v.length)
 
     if (parentInput) {
       await tag.related('parentTags').sync(parentInput.map(Number))

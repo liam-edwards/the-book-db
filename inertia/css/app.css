@@ -1,9 +1,11 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @source "../pages";
 @source "../components";
 
 @theme {
-  --font-sans: 'Encode Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans:
+    'Encode Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
   --color-noctis-50: oklch(0.939 0.048 286.5);
   --color-noctis-100: oklch(0.892 0.091 286.5);
   --color-noctis-200: oklch(0.816 0.135 286.5);
@@ -34,7 +36,10 @@
 }
 
 @layer base {
-  input, select, datalist, textarea {
+  input,
+  select,
+  datalist,
+  textarea {
     @apply bg-martinique-950 border border-martinique-500 rounded-md px-3 py-2 text-slate-300;
     &::placeholder {
       @apply text-slate-200 font-light;
@@ -43,7 +48,9 @@
 }
 
 @layer components {
-  .fc-toolbar-title, .fc-col-header-cell-cushion, .fc-daygrid-day-number {
+  .fc-toolbar-title,
+  .fc-col-header-cell-cushion,
+  .fc-daygrid-day-number {
     @apply text-martinique-200;
   }
 }
@@ -54,4 +61,166 @@
 
 ::backdrop {
   @apply bg-martinique-950/80;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    color: var(--color-martinique-100);
+    overflow-wrap: anywhere;
+    padding-bottom: 3rem;
+  }
+  * {
+    min-width: 0;
+  }
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-noctis-200);
+    outline-offset: 2px;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  dialog {
+    width: min(42rem, 100% - 1rem);
+    margin: auto;
+    max-width: 100%;
+    max-height: 92dvh;
+    overscroll-behavior: contain;
+    overflow: auto;
+    color: inherit;
+    background: var(--color-noctis-950);
+    border: 1px solid var(--color-martinique-700);
+    border-radius: 0.9rem;
+  }
+  input[type='checkbox'] {
+    accent-color: var(--color-noctis-400);
+    width: 1.15rem;
+    height: 1.15rem;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+}
+@layer components {
+  .shell,
+  .w-7xl {
+    width: min(80rem, 100% - 1.5rem);
+    margin-inline: auto;
+  }
+  .panel {
+    @apply bg-martinique-950 rounded-xl p-4 sm:p-6;
+  }
+  .rows {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .action {
+    padding: 0.5rem 0.85rem;
+    min-height: 2.65rem;
+    border: 1px solid var(--color-martinique-600);
+    border-radius: 0.5rem;
+    background: var(--color-martinique-950);
+    color: var(--color-martinique-100);
+  }
+  .action:hover,
+  .action[aria-current],
+  .primary {
+    background: var(--color-noctis-800);
+    border-color: var(--color-noctis-300);
+    color: white;
+  }
+  .chip {
+    display: inline-block;
+    max-width: 100%;
+    border: 1px solid var(--color-martinique-500);
+    border-radius: 0.55rem;
+    padding: 0.22rem 0.6rem;
+    font-size: 0.9rem;
+    color: var(--color-martinique-100);
+  }
+  a.chip:hover,
+  button.chip:hover {
+    background: var(--color-martinique-800);
+  }
+  .title {
+    font:
+      bold clamp(1.65rem, 4vw, 2.65rem) / 1.12 ui-serif,
+      Georgia,
+      serif;
+    color: white;
+  }
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(8.75rem, 46%), 1fr));
+    gap: clamp(0.65rem, 2vw, 1.4rem);
+  }
+  .cover {
+    aspect-ratio: 2/3;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: var(--color-martinique-900);
+    border-radius: 0.4rem;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 4px 12px #0004;
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cover span {
+    padding: 0.65rem;
+    font-family: ui-serif, Georgia, serif;
+  }
+  .dialog-bar {
+    @apply sticky z-20 bg-noctis-950 flex flex-wrap items-center justify-between gap-2 px-4 py-3;
+  }
+  .dialog-bar:first-child {
+    top: 0;
+    border-bottom: 1px solid var(--color-martinique-800);
+  }
+  .dialog-bar:last-child {
+    bottom: 0;
+    border-top: 1px solid var(--color-martinique-800);
+  }
+}
+.w-7xl {
+  width: min(80rem, 100% - 1.5rem);
+}
+.rounded-full {
+  border-radius: 0.6rem;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+h1.text-noctis-950 {
+  color: white;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+}
+@media (max-width: 40rem) {
+  form.grid.grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  form.grid > .col-span-2 {
+    grid-column: 1/-1;
+  }
+  form button.w-1\/2 {
+    width: 100%;
+  }
 }

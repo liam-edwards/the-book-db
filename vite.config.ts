@@ -6,7 +6,6 @@ import adonisjs from '@adonisjs/vite/client'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/',
   plugins: [
     inertia({ ssr: { enabled: false } }),
     vue(),
@@ -15,7 +14,16 @@ export default defineConfig({
   ],
 
   server: {
-    allowedHosts: ['localhost', '127.0.0.1', 'localhost', 'localhost', 'localhost', 'localhost', 'localhost', 'localhost'],
+    allowedHosts: [
+      'localhost',
+      '127.0.0.1',
+      'localhost',
+      'localhost',
+      'localhost',
+      'localhost',
+      'localhost',
+      'localhost',
+    ],
   },
 
   /**

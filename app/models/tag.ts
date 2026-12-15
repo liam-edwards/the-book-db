@@ -25,7 +25,7 @@ export default class Tag extends BaseModel {
   declare childTags: ManyToMany<typeof Tag>
 
   @manyToMany(() => Book, {
-    pivotTable: 'book_tags',
+    pivotTable: 'effective_book_tags',
   })
   declare books: ManyToMany<typeof Book>
 
@@ -35,7 +35,10 @@ export default class Tag extends BaseModel {
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
 
-  async loadDescendantsRecursively(maxDepth: number = 10, currentDepth: number = 0): Promise<Tag[]> {
+  async loadDescendantsRecursively(
+    maxDepth: number = 10,
+    currentDepth: number = 0
+  ): Promise<Tag[]> {
     if (currentDepth >= maxDepth) {
       return []
     }

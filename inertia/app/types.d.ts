@@ -1,4 +1,5 @@
 export type Author = {
+  createdAt?: string | null
   id: number
   name: string
   imageUrl?: string
@@ -9,6 +10,10 @@ export type Author = {
 }
 
 export type Book = {
+  createdAt?: string | null
+  effectiveTags: Tag[]
+  remind: boolean
+  refreshMetadata: boolean
   id: number
   title: string
   blurb?: string
@@ -31,6 +36,10 @@ export type Link = {
 }
 
 export type Series = {
+  tags: Tag[]
+  watchFrom?: string
+  amazonAsin?: string
+  autoAdd: boolean
   id: number
   name: string
   status: 'Ongoing' | 'Finished' | 'Abandoned'
@@ -40,6 +49,7 @@ export type Series = {
 }
 
 export type Tag = {
+  createdAt?: string | null
   id: number
   name: string
   books: Book[]
@@ -67,4 +77,19 @@ type AuthorAlias = {
 
 type BookSeriesPivot = {
   pivot_order?: number
+}
+
+export interface SeriesSummary {
+  createdAt?: string | null
+  id: number
+  name: string
+  status: string
+  readStatus: 'Unread' | 'Started' | 'Read'
+  pendingCount: number
+  watched: boolean
+  count: number
+  pages: number
+  cover?: string
+  first?: string
+  last?: string
 }

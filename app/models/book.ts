@@ -1,8 +1,6 @@
 import { DateTime } from 'luxon'
 import { BaseModel, column, hasMany, manyToMany } from '@adonisjs/lucid/orm'
 import type { HasMany, ManyToMany } from '@adonisjs/lucid/types/relations'
-import fs from 'node:fs/promises'
-import path from 'node:path'
 import Author from '#models/author'
 import Series from '#models/series'
 import Link from '#models/link'
@@ -12,6 +10,13 @@ import OwnedStatus from '#models/owned_status'
 import AiJob from '#models/ai_job'
 
 export default class Book extends BaseModel {
+  @column()
+  declare remind: boolean
+  @column()
+  declare refreshMetadata: boolean
+  @manyToMany(() => Tag, { pivotTable: 'effective_book_tags' })
+  declare effectiveTags: ManyToMany<typeof Tag>
+
   serializeExtras = true
 
   @column({ isPrimary: true })
@@ -31,10 +36,13 @@ export default class Book extends BaseModel {
 
   @column()
   declare imageUrl: string | null
-  
+
+  @column({ serializeAs: null })
+  declare coverHash: string | null
+
   @column()
   declare epubPath: string | null
-  
+
   @column()
   declare aiImportStatus: 'queued' | 'processing' | 'complete' | 'failed' | null
 
@@ -61,7 +69,7 @@ export default class Book extends BaseModel {
 
   @hasMany(() => OwnedStatus)
   declare ownedStatuses: HasMany<typeof OwnedStatus>
-  
+
   @hasMany(() => AiJob)
   declare aiJobs: HasMany<typeof AiJob>
 
@@ -70,20 +78,4 @@ export default class Book extends BaseModel {
 
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
-  
-  async deleteOldImages() {
-    const id = this.id
-    const pattern = RegExp(`${id}_w\\d+.jpg$`)
-    const sourcePath = path.join(process.cwd(), 'public', 'images', 'cache', 'books')
-    const baseImage = path.join(process.cwd(), 'public', 'images', 'books', `${id}.jpg`)
-    
-    const allFiles = await fs.readdir(sourcePath)
-    const files = allFiles.filter(f => pattern.test(f))
-    
-    await fs.unlink(baseImage)
-    for (const file of files) {
-      const filePath = path.join(sourcePath, file)
-      await fs.unlink(filePath)
-    }
-  }
 }

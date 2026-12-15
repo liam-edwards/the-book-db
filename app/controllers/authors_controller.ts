@@ -4,7 +4,7 @@ import Author from '#models/author'
 export default class AuthorsController {
   async index({ inertia }: HttpContext) {
     const authors = await Author.query()
-      .preload('books')
+      .preload('books', (q) => q.select('books.id', 'books.page_count'))
       .preload('aliases')
     return inertia.render('authors/index', {
       authors,
@@ -13,6 +13,7 @@ export default class AuthorsController {
 
   async show({ inertia, params }: HttpContext) {
     const author = await Author.findOrFail(params.id)
+    await author.load('books', (q) => q.preload('series'))
     await author.load('links')
     await author.load('aliases')
     return inertia.render('authors/show', {
@@ -29,24 +30,26 @@ export default class AuthorsController {
       name: request.input('name'),
       imageUrl: request.input('imageUrl', null),
     })
-    const linksInput: string[] = (request.input('links', '') ?? '').trim().split(';').filter((v: string[]) => v.length)
+    const linksInput: string[] = (request.input('links', '') ?? '')
+      .trim()
+      .split(';')
+      .filter((v: string[]) => v.length)
     if (linksInput.length) {
-      await author.related('links').createMany(linksInput.map(link => {
-        const [name, url] = link.split('|')
-        return {
-          name,
-          url,
-        }
-      }))
+      await author.related('links').createMany(
+        linksInput.map((link) => {
+          const [name, url] = link.split('|')
+          return {
+            name,
+            url,
+          }
+        })
+      )
     }
     return response.redirect().toRoute('authors.show', { id: author.id })
   }
 
   async edit({ inertia, params }: HttpContext) {
-    const author = await Author.query()
-      .where('id', params.id)
-      .preload('links')
-      .firstOrFail()
+    const author = await Author.query().where('id', params.id).preload('links').firstOrFail()
     return inertia.render('authors/edit', {
       author,
     })
@@ -57,17 +60,21 @@ export default class AuthorsController {
     author.name = request.input('name')
     author.imageUrl = request.input('imageUrl', null)
 
-    const linksInput: string[] = (request.input('links', '') ?? '').trim().split(';').filter((v: string[]) => v.length)
+    const linksInput: string[] = (request.input('links', '') ?? '')
+      .trim()
+      .split(';')
+      .filter((v: string[]) => v.length)
+    await author.related('links').query().delete()
     if (linksInput.length) {
-      await author.related('links').query().delete()
-
-      await author.related('links').createMany(linksInput.map(link => {
-        const [name, url] = link.split('|')
-        return {
-          name,
-          url,
-        }
-      }))
+      await author.related('links').createMany(
+        linksInput.map((link) => {
+          const [name, url] = link.split('|')
+          return {
+            name,
+            url,
+          }
+        })
+      )
     }
 
     await author.save()

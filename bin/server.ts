@@ -11,11 +11,6 @@
 
 import 'reflect-metadata'
 import { Ignitor, prettyPrintError } from '@adonisjs/core'
-import fs from 'node:fs'
-import path, { dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { createServer } from 'node:https'
-
 /**
  * URL to the application root. AdonisJS need it to resolve
  * paths to file and directories for scaffolding commands
@@ -33,13 +28,6 @@ const IMPORTER = (filePath: string) => {
   return import(filePath)
 }
 
-const fileName = fileURLToPath(import.meta.url)
-const dirName = dirname(fileName)
-
-// const domain = 'localhost'
-// const key = fs.readFileSync(path.join(dirName, '..', 'certs', `${domain}-key.pem`))
-// const cert = fs.readFileSync(path.join(dirName, '..', 'certs', `${domain}.pem`))
-
 new Ignitor(APP_ROOT, { importer: IMPORTER })
   .tap((app) => {
     app.booting(async () => {
@@ -49,9 +37,6 @@ new Ignitor(APP_ROOT, { importer: IMPORTER })
     app.listenIf(app.managedByPm2, 'SIGINT', () => app.terminate())
   })
   .httpServer()
-  /*.start((handler) => {
-    return createServer({ key, cert }, handler)
-  })*/
   .start()
   .catch((error) => {
     process.exitCode = 1

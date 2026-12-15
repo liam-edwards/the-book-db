@@ -33,13 +33,14 @@ router.resource('tags', TagsController)
 
 router.get('/img/book/:id', [ImagesController, 'book'])
 
-// router.get('test', [BooksController, 'test'])
-
-router.group(() => {
-  router.on('/').renderInertia('read')
-}).prefix('read')
-
-router.group(() => {
-  router.on('/').renderInertia('owned')
-}).prefix('owned')
-
+const Lists = () => import('#controllers/lists_controller')
+router.get('/read', [BooksController, 'read'])
+router.get('/owned', [BooksController, 'owned'])
+router.get('/lists', [Lists, 'index'])
+router.post('/lists', [Lists, 'save'])
+router.post('/lists/:id', [Lists, 'save'])
+router.post('/lists/:id/delete', [Lists, 'remove'])
+router.get('/img/series/:id', [ImagesController, 'series'])
+router.post('/books/:id/reminder', [BooksController, 'reminder'])
+router.post('/amazon/preview', [BooksController, 'preview'])
+router.post('/series/:id/dismiss', [SeriesController, 'dismiss'])

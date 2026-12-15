@@ -11,8 +11,8 @@ tmp
 
 # Frontend assets compiled code
 public/epubs
-public/images
-!public/images/author_default.png
+public/images/books
+public/images/cache
 
 # Build tools specific
 npm-debug.log

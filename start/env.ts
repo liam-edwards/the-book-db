@@ -30,9 +30,12 @@ export default await Env.create(new URL('../', import.meta.url), {
   | Variables for configuring database connection
   |----------------------------------------------------------
   */
+  RELEASE_WEBHOOK_URL: Env.schema.string.optional(),
+  RELEASE_WEBHOOK_TOKEN: Env.schema.string.optional(),
+  AMAZON_LOOKUP: Env.schema.boolean.optional(),
   DB_HOST: Env.schema.string({ format: 'host' }),
   DB_PORT: Env.schema.number(),
   DB_USER: Env.schema.string(),
   DB_PASSWORD: Env.schema.string.optional(),
-  DB_DATABASE: Env.schema.string()
+  DB_DATABASE: Env.schema.string(),
 })
