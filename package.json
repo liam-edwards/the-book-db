@@ -70,7 +70,7 @@
     "@tailwindcss/vite": "^4.1.15",
     "@vinejs/vine": "^3.0.1",
     "@vueuse/core": "^15.0.0",
-    "axios": "^1.13.2",
+    "axios": "^1.22.0",
     "cheerio": "1.1.2",
     "edge.js": "^6.2.1",
     "glob": "^13.0.6",
